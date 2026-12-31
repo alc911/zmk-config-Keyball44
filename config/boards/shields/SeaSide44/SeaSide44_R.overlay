@@ -1,4 +1,5 @@
 #include "SeaSide44.dtsi"
+#include <input/processors.dtsi>
 
 &default_transform {
     col-offset = <6>;
@@ -19,11 +20,16 @@
 
 /* Trackball のリスナー */ 
 / {
-    trackball_listener {
+    trackball_listener: trackball_listener {
         compatible = "zmk,input-listener";
         device = <&trackball>;
-
+        input-processors = <&zip_temp_layer 4 800>;
     };
+};
+
+&zip_temp_layer {
+    require-prior-idle-ms = <150>;
+    excluded-positions = <19 20 21>;
 };
 
 /* SPI 設定 */
@@ -64,8 +70,7 @@
         reg = <0>;
         spi-max-frequency = <2000000>;
         irq-gpios = <&gpio0 2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
-        // automouse-layer = <4>; //ここをコメントアウトするとオートマウスレイヤーがオフになる
+        // automouse-layer = <4>; // ZMK標準のzip_temp_layerを使うためコメントアウトのまま
         scroll-layers = <5>;
     };
 };
-
